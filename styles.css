@@ -167,6 +167,12 @@ main {
 
 .team h2 {
   font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.team-intro {
+  color: #333;
+  max-width: 38em;
   margin: 0 0 1.25rem;
 }
 
