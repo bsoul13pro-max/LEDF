@@ -158,3 +158,54 @@ main {
 @media (max-width: 640px) {
   .brand .wordmark { font-size: 0.95rem; }
 }
+
+.team {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.team h2 {
+  font-size: 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 0.6rem;
+}
+
+.avatar > circle:first-child {
+  fill: var(--line);
+}
+
+.avatar > circle + circle,
+.avatar > path {
+  fill: #b5b5b5;
+}
+
+.member-name {
+  font-weight: 600;
+}
+
+.member-role {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
