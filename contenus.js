@@ -214,15 +214,6 @@ const PUBS = {
     visuel: "v5",
     icone: "🍷",
   },
-  carre: {
-    annonceur: "Butinizz",
-    titre: "Concerts, expos, marchés et balades à Avignon et autour",
-    texte: "L'agenda des sorties près d'Avignon, sur une carte, mis à jour chaque jour.",
-    cta: "Découvrir",
-    visuel: "v4",
-    icone: "🐝",
-    lien: "https://butinizz.com/",
-  },
   native: {
     annonceur: "Vélos du Ventoux (exemple)",
     titre: "Louez un vélo électrique pour vos balades du week-end",
@@ -255,7 +246,7 @@ function pubBanniereHTML(p = PUBS.banniere) {
     </aside>`;
 }
 
-function pubCarreHTML(p = PUBS.carre) {
+function pubCarreHTML(p = PUBS.native) {
   const lien = p.lien
     ? `href="${p.lien}" target="_blank" rel="noopener sponsored"`
     : `href="#" onclick="return false"`;
@@ -324,46 +315,6 @@ function podcastBientotHTML() {
       <a class="btn btn-light" href="partager.html">Je veux être invité</a>
     </div>`;
 }
-
-// Encart Butinizz (colonne de droite de l'accueil) : notre partenaire, à ses couleurs.
-function pubButinizzHTML() {
-  return `
-    <aside class="ad ad-butinizz" aria-label="Notre partenaire Butinizz">
-      <span class="ad-label">Notre partenaire</span>
-      <a class="bz" href="https://butinizz.com/" target="_blank" rel="noopener">
-        <span class="bz-sky" aria-hidden="true">
-          <svg class="bz-trail" viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M-10 60 C 50 10, 90 75, 150 40 S 250 5, 310 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
-          <span class="bz-bee">🐝</span>
-        </span>
-        <span class="bz-brand">Butinizz<i>.</i></span>
-        <strong class="bz-title">Ce week-end, vous sortez où&nbsp;?</strong>
-        <span class="bz-text">Notre outil coup de cœur pour trouver quoi faire à Avignon et à 30&nbsp;km autour : concerts, expos, marchés, spectacles, sorties en famille, tout au même endroit.</span>
-        <ol class="bz-steps">
-          <li><b>1</b>Choisissez quand</li>
-          <li><b>2</b>Filtrez selon vos envies</li>
-          <li><b>3</b>Sortez&nbsp;!</li>
-        </ol>
-        <span class="bz-cta">Trouver ma sortie <span aria-hidden="true">→</span></span>
-        <small class="bz-note">Gratuit · Sans compte · Sur mobile</small>
-      </a>
-    </aside>`;
-}
-
-// Bandeau partenaire en bas de page (toutes les pages).
-function partenairesHTML() {
-  return `
-    <div class="partners">
-      <span class="partners-label">Partenaire</span>
-      <a class="partner-bz" href="https://butinizz.com/" target="_blank" rel="noopener">
-        <span class="partner-bee" aria-hidden="true">🐝</span>
-        <span class="bz-brand">Butinizz<i>.</i></span>
-        <span class="partner-text">Toutes les sorties d'Avignon et 30&nbsp;km autour, au même endroit. Gratuit et sans compte.</span>
-        <span class="partner-cta">Essayer Butinizz <span aria-hidden="true">→</span></span>
-      </a>
-    </div>`;
-}
-
-document.querySelectorAll(".site-footer").forEach((f) => f.insertAdjacentHTML("afterbegin", partenairesHTML()));
 
 // Carte sponsorisée glissée dans la liste des articles (même format que les articles).
 function pubCarteHTML(p = PUBS.native) {
