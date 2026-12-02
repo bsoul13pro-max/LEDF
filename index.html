@@ -4,44 +4,187 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Les Événements de France</title>
-  <meta name="description" content="Les Événements de France : une association autour des événements, partout en France.">
+  <meta name="description" content="Tourisme, culture et loisirs : les sorties près de chez vous, les lieux à découvrir, et les histoires de celles et ceux qui les font vivre.">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600|figtree:400,600,700,800&display=swap">
+  <link rel="stylesheet" href="theme.css?v=3">
 </head>
-<body>
+<body class="home">
+
   <header class="site-header">
-    <a class="brand" href="/">
+    <a class="brand" href="index.html">
       <img src="logo.png" alt="" width="40" height="40">
       <span class="wordmark">Les Événements de France</span>
     </a>
-
-    <a class="login-btn" href="https://dashboard.lesevenementsdefrance.fr">Login</a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="media.html">Média</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="partager.html">Témoigner</a>
+      <a class="login-btn" href="https://dashboard.lesevenementsdefrance.fr">Login</a>
+    </nav>
   </header>
 
   <main>
     <section class="hero">
-      <img class="hero-logo" src="logo.png" alt="Logo Les Événements de France" width="160" height="160">
-      <h1>Les Événements de France</h1>
-      <p class="lead">Une association autour des événements, partout en France.</p>
-      <p><a class="mail" href="mailto:lesevenementsdefrance@gmail.com">lesevenementsdefrance@gmail.com</a></p>
+      <div class="hero-text">
+        <span class="kicker">Tourisme · Culture · Loisirs</span>
+        <h1>Les sorties près de chez vous, et <em>les gens qui les font vivre</em>.</h1>
+        <p class="lead">
+          Chaque semaine, le meilleur du tourisme, de la culture et des loisirs autour de chez vous :
+          villages et patrimoine à visiter, concerts et spectacles, fêtes, marchés et sorties en famille.
+          Et chaque mois, des portraits, des interviews et des podcasts pour découvrir
+          celles et ceux qui les organisent, petits comme grands.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#newsletter">Adhérer et recevoir les sorties</a>
+          <a class="btn btn-outline" href="partager.html">Je veux partager mon expérience</a>
+        </div>
+      </div>
+      <svg class="ribbon" viewBox="0 0 520 560" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <path class="cap" pathLength="100" d="M470 -30 C 560 150, 395 235, 385 130 C 378 40, 262 30, 262 150 C 262 290, 345 395, 250 425 C 150 455, 175 270, 95 290 C 15 310, 55 470, 150 540" stroke="var(--sky-soft)" stroke-dasharray="50 100"/>
+        <path class="cap" pathLength="100" d="M470 -30 C 560 150, 395 235, 385 130 C 378 40, 262 30, 262 150 C 262 290, 345 395, 250 425 C 150 455, 175 270, 95 290 C 15 310, 55 470, 150 540" stroke="var(--pink)" stroke-dasharray="50 100" stroke-dashoffset="-50"/>
+        <path pathLength="100" d="M470 -30 C 560 150, 395 235, 385 130 C 378 40, 262 30, 262 150 C 262 290, 345 395, 250 425 C 150 455, 175 270, 95 290 C 15 310, 55 470, 150 540" stroke="var(--sky)" stroke-dasharray="15 100" stroke-dashoffset="-17"/>
+        <path pathLength="100" d="M470 -30 C 560 150, 395 235, 385 130 C 378 40, 262 30, 262 150 C 262 290, 345 395, 250 425 C 150 455, 175 270, 95 290 C 15 310, 55 470, 150 540" stroke="var(--violet)" stroke-dasharray="15 100" stroke-dashoffset="-32"/>
+        <path pathLength="100" d="M470 -30 C 560 150, 395 235, 385 130 C 378 40, 262 30, 262 150 C 262 290, 345 395, 250 425 C 150 455, 175 270, 95 290 C 15 310, 55 470, 150 540" stroke="var(--lime)" stroke-dasharray="15 100" stroke-dashoffset="-47"/>
+        <path pathLength="100" d="M470 -30 C 560 150, 395 235, 385 130 C 378 40, 262 30, 262 150 C 262 290, 345 395, 250 425 C 150 455, 175 270, 95 290 C 15 310, 55 470, 150 540" stroke="var(--orange)" stroke-dasharray="20 100" stroke-dashoffset="-62"/>
+      </svg>
     </section>
 
-    <section class="about">
-      <h2>Ce qu'on fait</h2>
-      <p>
-        L'association rassemble les informations sur les événements culturels, sportifs,
-        associatifs et de loisirs qui se passent en France. Elle suit les sources publiques
-        (agendas, sites de mairies, publications d'associations, lettres d'information) pour
-        garder une base à jour et bien rangée.
-      </p>
-      <p>
-        Ces informations sont ensuite partagées avec les adhérents, par lettre d'information ou par
-        un accès en ligne. L'association veut aussi faire se rencontrer celles et ceux qui font
-        vivre les événements.
-      </p>
+    <section class="block newsletter band" id="newsletter" aria-labelledby="nl-title">
+      <div class="newsletter-intro">
+      <span class="kicker">Réservée aux adhérents · chaque jeudi</span>
+      <h2 id="nl-title">Recevez les sorties autour de chez vous</h2>
+      <p class="block-intro">Visites, patrimoine, concerts, théâtre, marchés, balades, ateliers… On sélectionne pour vous les événements des 10 prochains jours, dans votre zone et selon vos goûts.</p>
+      <div class="membership">
+        <p><strong>Un avantage des adhérents de l'association.</strong> Votre adhésion soutient aussi nos portraits, nos interviews et nos podcasts.</p>
+        <p class="membership-price">Adhésion annuelle <strong>10 €</strong> <span class="hint">(montant d'exemple)</span></p>
+      </div>
+      </div>
+
+      <form id="nl-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="nl-email">Votre e-mail</label>
+            <input id="nl-email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required>
+          </div>
+          <div class="field">
+            <label for="nl-ville">Votre ville</label>
+            <input id="nl-ville" type="text" autocomplete="off" placeholder="Avignon, Nîmes, Apt…" required>
+            <ul class="suggestions" id="nl-suggest" hidden></ul>
+          </div>
+          <div class="field">
+            <label for="nl-rayon">Autour de</label>
+            <select id="nl-rayon">
+              <option value="10">10 km</option>
+              <option value="25" selected>25 km</option>
+              <option value="50">50 km</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="adhesion">
+          <legend class="field"><strong>Votre adhésion</strong></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="nl-adh" value="nouveau" checked><span>Je veux adhérer</span></label>
+            <label class="chip"><input type="radio" name="nl-adh" value="adherent"><span>Je suis déjà adhérent</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="interests">
+          <legend class="field"><strong>Ce qui vous intéresse</strong> <span class="hint">(laissez vide pour tout recevoir)</span></legend>
+          <div class="chips" id="nl-chips"></div>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" id="nl-consent" required>
+          <span>J'accepte de recevoir la newsletter réservée aux adhérents des Événements de France. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail.</span>
+        </label>
+
+        <button class="btn" type="submit" id="nl-submit">J'adhère et je m'inscris</button>
+        <p class="form-msg" id="nl-msg" role="status"></p>
+      </form>
     </section>
-    <section class="team">
+
+    <section class="block media" aria-labelledby="portraits-title">
+      <div class="media-main">
+        <span class="kicker">Le média</span><span class="soon-tag">Bientôt</span>
+        <h2 id="portraits-title">Ils font vivre les événements</h2>
+        <p class="side-intro">Présidents d'association, guides, bénévoles, artistes, organisateurs : ils nous racontent ce qui se passe en coulisses.</p>
+        <ul class="soon-list plain" id="bientot"></ul>
+        <div class="soon-cta">
+          <p><strong>Les premiers portraits sont en préparation.</strong> Vous voulez en faire partie ?</p>
+          <a class="btn" href="partager.html">Proposer mon histoire</a>
+        </div>
+      </div>
+      <div id="pub-carre"></div>
+    </section>
+
+    <div id="pub-banniere"></div>
+
+    <section class="block piliers band" aria-labelledby="piliers-title">
+      <h2 id="piliers-title" class="h2-gap">Tourisme, culture et loisirs : tout ce qui fait sortir</h2>
+      <ul class="pillars plain">
+        <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M41 23 36 36 23 41 28 28Z" fill="var(--lime)" stroke="var(--lime)"/></svg></span>
+          <h3>Tourisme</h3>
+          <p>Villages, sites et patrimoine, offices de tourisme, visites guidées, circuits et escapades à la journée. Ce qui vaut le détour, à côté de chez vous ou là où vous partez.</p>
+          <span class="pillar-tags">Patrimoine · Visites · Escapades · Terroir</span>
+        </li>
+        <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22a6 6 0 0 0 0 20v8h48v-8a6 6 0 0 0 0-20v-8H8Z"/><path d="M32 23l3 6 6 1-4.5 4.5 1 6.5-5.500-3-5.500 3 1-6.500L23 30l6-1Z" fill="var(--orange)" stroke="var(--orange)" stroke-width="2"/></svg></span>
+          <h3>Culture</h3>
+          <p>Concerts, théâtre, cinéma, expositions, festivals, lectures et rencontres. Des grandes scènes aux petites salles des fêtes, toute la programmation près de vous.</p>
+          <span class="pillar-tags">Spectacles · Expos · Festivals · Musées</span>
+        </li>
+        <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52C10 26 26 10 54 10c0 28-16 44-42 42Z" fill="var(--lime)" stroke="var(--lime)"/><path d="M10 56 38 26" stroke="var(--violet-deep)"/></svg></span>
+          <h3>Loisirs</h3>
+          <p>Marchés, brocantes, balades nature, sport, ateliers, jeux et sorties en famille. De quoi remplir vos week-ends sans faire des kilomètres.</p>
+          <span class="pillar-tags">Nature · Famille · Sport · Ateliers</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="podcast-title">
+      <div class="block-head">
+        <div class="podcast-brand">
+          <img class="podcast-logo" src="podcast-impulsion.png" alt="Impulsion, le podcast des Événements de France" width="48" height="48">
+          <div>
+            <h2 id="podcast-title">Impulsion, le podcast</h2>
+            <p class="podcast-sub">Nos portraits et interviews, à écouter</p>
+          </div>
+        </div>
+        <a class="more-link" href="media.html#podcasts">Tous les épisodes →</a>
+      </div>
+      <ul class="podcasts plain" id="episodes"></ul>
+      <div id="pub-sponsor"></div>
+      <div class="platforms">
+        <span class="hint">Aussi sur :</span>
+        <a href="#" onclick="return false">Spotify</a>
+        <a href="#" onclick="return false">Apple Podcasts</a>
+        <a href="#" onclick="return false">Deezer</a>
+        <a href="#" onclick="return false">YouTube</a>
+      </div>
+    </section>
+
+    <section class="block share-cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Vous faites vivre le tourisme, la culture ou les loisirs ?</h2>
+      <p>Association, office de tourisme, site ou musée, bénévole, artiste, entreprise ou simple passionné : racontez-nous votre histoire, un souvenir, un projet. On vous rappelle pour une interview, un article ou un podcast.</p>
+      <a class="btn btn-light" href="partager.html">Je veux partager mon expérience</a>
+      <svg class="ribbon" viewBox="0 0 400 300" aria-hidden="true">
+        <path class="cap" pathLength="100" d="M-20 150 C 60 40, 150 60, 150 150 C 150 250, 250 260, 270 170 C 285 100, 360 90, 400 160" stroke="var(--pink)" stroke-dasharray="50 100"/>
+        <path class="cap" pathLength="100" d="M-20 150 C 60 40, 150 60, 150 150 C 150 250, 250 260, 270 170 C 285 100, 360 90, 400 160" stroke="var(--sky-soft)" stroke-dasharray="50 100" stroke-dashoffset="-50"/>
+        <path pathLength="100" d="M-20 150 C 60 40, 150 60, 150 150 C 150 250, 250 260, 270 170 C 285 100, 360 90, 400 160" stroke="var(--lime)" stroke-dasharray="22 100" stroke-dashoffset="-30"/>
+        <path pathLength="100" d="M-20 150 C 60 40, 150 60, 150 150 C 150 250, 250 260, 270 170 C 285 100, 360 90, 400 160" stroke="var(--violet)" stroke-dasharray="24 100" stroke-dashoffset="-52"/>
+      </svg>
+    </section>
+
+    <section class="block" id="annonceurs"></section>
+
+    <section class="team block">
       <h2>Le bureau</h2>
       <p class="team-intro">Grands fans de Disney et pas très fans des photos, on a préféré se montrer en version dessin animé.</p>
       <ul class="members">
@@ -73,7 +216,20 @@
     </section>
   </main>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Tourisme</span><i>✦</i><span>Culture</span><i>✦</i><span>Loisirs</span><i>✦</i><span>Portraits</span><i>✦</i><span>Podcasts</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Concerts</span><i>✦</i><span>Marchés</span><i>✦</i>
+      <span>Tourisme</span><i>✦</i><span>Culture</span><i>✦</i><span>Loisirs</span><i>✦</i><span>Portraits</span><i>✦</i><span>Podcasts</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Concerts</span><i>✦</i><span>Marchés</span><i>✦</i>
+    </div>
+  </div>
+
   <footer class="site-footer">
+    <nav class="socials" aria-label="Nos réseaux">
+      <a href="#" onclick="return false" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <a href="#" onclick="return false" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 3c.3 2.3 1.7 3.8 4 4v3c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9V3z"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61596311075961" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V10H7v4h3v7h4v-7h3l1-4h-4V8.7c0-.5.3-.7 1-.7z"/></svg></a>
+      <a href="https://www.linkedin.com/company/147034907/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.4v1.5c.5-.9 1.7-1.8 3.5-1.8 3.6 0 4.1 2.3 4.1 5.3v6H17.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a>
+    </nav>
     <p>
       &copy; <span id="year"></span> Les Événements de France
       &middot; Association loi 1901
@@ -82,5 +238,103 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="contenus.js?v=6"></script>
+  <script>
+    // Rubrique média pas encore lancée : on annonce les formats à venir, sans faux contenus.
+    document.getElementById("bientot").innerHTML = [
+      ["v1", "Portraits", "Celles et ceux qui organisent, près de chez vous"],
+      ["v6", "Interviews", "Les coulisses d'un festival, d'un musée, d'un marché"],
+      ["v2", "Podcast Impulsion", "Leurs histoires, à écouter"],
+    ].map(([v, format, texte]) => `
+      <li class="soon-item">
+        <div class="side-visual studio ${v}" aria-hidden="true">${studioSVG("")}</div>
+        <div>
+          <span class="kicker">${format}</span>
+          <p class="soon-text">${texte}</p>
+          <span class="soon-bar" aria-hidden="true"></span>
+        </div>
+      </li>`).join("");
+    const episodes = document.getElementById("episodes");
+    episodes.innerHTML = PODCASTS.map(episodeHTML).join("");
+    activerLecteurs(episodes);
+
+    // Emplacements publicitaires (annonceurs fictifs).
+    document.getElementById("pub-carre").innerHTML = pubButinizzHTML();
+    document.getElementById("pub-banniere").innerHTML = pubBanniereHTML();
+    document.getElementById("pub-sponsor").innerHTML = sponsorHTML();
+    document.getElementById("annonceurs").innerHTML = ANNONCEUR_HTML;
+
+    // Centres d'intérêt : les catégories de la table des événements.
+    const CATEGORIES = ["Tourisme", "Patrimoine", "Visites guidées", "Musique", "Théâtre", "Cinéma", "Art et création", "Lecture", "Histoire",
+      "Gastronomie", "Nature", "Sport", "Jeux", "Sciences", "Loisirs", "En famille"];
+    document.getElementById("nl-chips").innerHTML = CATEGORIES.map((c) =>
+      `<label class="chip"><input type="checkbox" value="${c}"><span>${c}</span></label>`).join("");
+
+    // Ville : autocomplétion avec l'API publique des communes (geo.api.gouv.fr).
+    const ville = document.getElementById("nl-ville");
+    const suggest = document.getElementById("nl-suggest");
+    let choisie = null;
+    let timer = null;
+
+    function fermer() {
+      suggest.hidden = true;
+          }
+
+    function choisir(c) {
+      choisie = c;
+      ville.value = `${c.nom} (${c.codeDepartement})`;
+      fermer();
+    }
+
+    ville.addEventListener("input", () => {
+      choisie = null;
+      clearTimeout(timer);
+      const q = ville.value.trim();
+      if (q.length < 2) return fermer();
+      timer = setTimeout(async () => {
+        const champ = /^\d+$/.test(q) ? "codePostal" : "nom";
+        try {
+          const r = await fetch(`https://geo.api.gouv.fr/communes?${champ}=${encodeURIComponent(q)}&fields=nom,codeDepartement,codesPostaux,centre&boost=population&limit=6`);
+          const liste = await r.json();
+          if (!liste.length) return fermer();
+          suggest.innerHTML = "";
+          liste.forEach((c) => {
+            const li = document.createElement("li");
+            li.innerHTML = `${c.nom} <small>${c.codesPostaux[0] || ""} · ${c.codeDepartement}</small>`;
+            li.addEventListener("mousedown", (e) => { e.preventDefault(); choisir(c); });
+            suggest.appendChild(li);
+          });
+          suggest.hidden = false;
+        } catch {
+          fermer();
+        }
+      }, 200);
+    });
+    ville.addEventListener("blur", fermer);
+
+    // Bouton selon le choix d'adhésion.
+    const submit = document.getElementById("nl-submit");
+    document.querySelectorAll('input[name="nl-adh"]').forEach((r) => r.addEventListener("change", () => {
+      submit.textContent = r.value === "adherent" && r.checked ? "Je m'inscris" : "J'adhère et je m'inscris";
+    }));
+
+    // Envoi simulé : rien n'est enregistré dans cette maquette.
+    document.getElementById("nl-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("nl-msg");
+      const email = document.getElementById("nl-email");
+      msg.className = "form-msg err";
+      if (!email.checkValidity() || !email.value) return (msg.textContent = "Indiquez une adresse e-mail valide.");
+      if (!choisie) return (msg.textContent = "Choisissez votre ville dans la liste.");
+      if (!document.getElementById("nl-consent").checked) return (msg.textContent = "Cochez la case pour accepter de recevoir la newsletter.");
+      const rayon = document.getElementById("nl-rayon").value;
+      msg.className = "form-msg ok";
+      const nouveau = document.querySelector('input[name="nl-adh"]:checked').value === "nouveau";
+      msg.textContent = nouveau
+        ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque jeudi les sorties à moins de ${rayon} km de ${choisie.nom}. (Aperçu : aucun paiement ni e-mail.)`
+        : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque jeudi les sorties à moins de ${rayon} km de ${choisie.nom}. (Aperçu : aucun e-mail n'est envoyé.)`;
+    });
+  </script>
+  <script src="theme.js?v=1"></script>
 </body>
 </html>

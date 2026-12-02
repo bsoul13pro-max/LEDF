@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partager mon expérience – Les Événements de France</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600|figtree:400,600,700,800&display=swap">
+  <link rel="stylesheet" href="theme.css?v=3">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="40" height="40">
+      <span class="wordmark">Les Événements de France</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="media.html">Média</a>
+      <a href="index.html#newsletter">Newsletter</a>
+      <a href="partager.html" aria-current="page">Témoigner</a>
+      <a class="login-btn" href="https://dashboard.lesevenementsdefrance.fr">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="share-page">
+      <span class="kicker">Témoigner</span>
+      <h1>Partagez votre expérience</h1>
+      <p class="lead">Vous organisez, animez, créez ou participez à la vie touristique, culturelle ou de loisirs ? On veut vous connaître. Quelques minutes de discussion, puis un membre de l'équipe vous recontacte.</p>
+
+      <ol class="steps" id="steps">
+        <li class="current">1. Votre e-mail</li>
+        <li>2. Confirmation</li>
+        <li>3. On fait connaissance</li>
+      </ol>
+
+      <!-- Étape 1 : création du compte -->
+      <form class="panel" id="etape1" novalidate>
+        <div class="field">
+          <label for="p-prenom">Votre prénom</label>
+          <input id="p-prenom" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="p-email">Votre e-mail</label>
+          <input id="p-email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="p-consent" required>
+          <span>J'accepte que Les Événements de France conservent mes informations et cette discussion pour me recontacter au sujet d'une interview ou d'un article. Je peux demander leur suppression à tout moment.</span>
+        </label>
+        <button class="btn" type="submit">Recevoir mon lien de connexion</button>
+        <p class="hint hint-after">Pas de mot de passe : on vous envoie un lien par e-mail. Il sert aussi à revenir plus tard reprendre la discussion.</p>
+        <p class="form-msg err" id="p-msg" role="status"></p>
+      </form>
+
+      <!-- Étape 2 : lien envoyé -->
+      <div class="panel" id="etape2" hidden>
+        <h2 class="panel-title">Vérifiez votre boîte mail 📬</h2>
+        <p>Un lien de connexion vient d'être envoyé à <strong id="p-email-aff"></strong>. Cliquez dessus pour commencer la discussion.</p>
+        <p class="hint">Aperçu : aucun e-mail n'est envoyé. Le bouton ci-dessous fait comme si vous aviez cliqué sur le lien.</p>
+        <button class="btn" type="button" id="simuler">Simuler le clic sur le lien</button>
+      </div>
+
+      <!-- Étape 3 : chatbot -->
+      <div id="etape3" hidden>
+        <div class="chat">
+          <div class="chat-head">
+            <img src="logo.png" alt="" width="32" height="32">
+            <div>Léo, de l'équipe des Événements de France<small>Assistant IA · un humain lit chaque échange</small></div>
+          </div>
+          <div class="chat-log" id="log" aria-live="polite"></div>
+          <div class="quick" id="quick"></div>
+          <form class="chat-form" id="chat-form">
+            <label for="chat-input" class="sr-only">Votre message</label>
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Écrivez votre réponse…">
+            <button class="btn" type="submit">Envoyer</button>
+          </form>
+        </div>
+
+        <div class="summary" id="resume" hidden>
+          <h2>Ce que l'équipe recevra (fiche contact)</h2>
+          <dl id="resume-dl"></dl>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      &copy; <span id="year"></span> Les Événements de France
+      &middot; Association loi 1901
+      &middot; <a href="mentions-legales.html">Mentions légales</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="contenus.js?v=6"></script>
+  <script>
+    const steps = document.querySelectorAll("#steps li");
+    function etape(n) {
+      [1, 2, 3].forEach((i) => (document.getElementById("etape" + i).hidden = i !== n));
+      steps.forEach((li, i) => {
+        li.className = i + 1 < n ? "done" : i + 1 === n ? "current" : "";
+      });
+    }
+
+    let prenom = "";
+
+    document.getElementById("etape1").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("p-msg");
+      const email = document.getElementById("p-email");
+      prenom = document.getElementById("p-prenom").value.trim();
+      if (!prenom) return (msg.textContent = "Indiquez votre prénom.");
+      if (!email.value || !email.checkValidity()) return (msg.textContent = "Indiquez une adresse e-mail valide.");
+      if (!document.getElementById("p-consent").checked) return (msg.textContent = "Cochez la case pour continuer.");
+      document.getElementById("p-email-aff").textContent = email.value;
+      etape(2);
+    });
+
+    document.getElementById("simuler").addEventListener("click", () => {
+      etape(3);
+      demarrer();
+    });
+
+    // Scénario fixe de la maquette. Le vrai chatbot (Claude) posera ces questions
+    // librement, rebondira sur les réponses et remplira la fiche à la fin.
+    const SCENARIO = [
+      { cle: "Profil", q: (p) => `Bonjour ${p} ! Merci de prendre ce temps 😊\nPour commencer, vous êtes plutôt…`, choix: ["Une association", "Un ou une bénévole", "Un artiste", "Une entreprise", "Un passionné"] },
+      { cle: "Structure", q: () => "Super ! Comment s'appelle votre structure ou votre projet, et où êtes-vous basé ?" },
+      { cle: "Activité", q: () => "Racontez-moi en quelques mots ce que vous faites. Quel type d'événements ou d'activités ?" },
+      { cle: "Envie", q: () => "Qu'aimeriez-vous partager avec nous ?", choix: ["Une interview", "Un souvenir marquant", "Mon parcours", "Un projet à venir", "Je ne sais pas encore"] },
+      { cle: "Histoire", q: () => "Si vous deviez raconter un seul moment, une anecdote ou un souvenir lié à votre activité, ce serait lequel ?" },
+      { cle: "Recontact", q: () => "Merci, c'est passionnant ! Comment préférez-vous qu'on vous recontacte ?", choix: ["Par e-mail", "Par téléphone", "Par visio", "En vrai, autour d'un café"] },
+    ];
+
+    const log = document.getElementById("log");
+    const quick = document.getElementById("quick");
+    const input = document.getElementById("chat-input");
+    const reponses = {};
+    let idx = 0;
+    let fini = false;
+
+    function bulle(texte, qui) {
+      const d = document.createElement("div");
+      d.className = "msg " + qui;
+      d.textContent = texte;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    function botDit(texte, choix) {
+      quick.innerHTML = "";
+      const t = bulle("Léo écrit…", "bot typing");
+      setTimeout(() => {
+        t.className = "msg bot";
+        t.textContent = texte;
+        log.scrollTop = log.scrollHeight;
+        (choix || []).forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = c;
+          b.addEventListener("click", () => repondre(c));
+          quick.appendChild(b);
+        });
+        input.focus();
+      }, 700);
+    }
+
+    function demarrer() {
+      const s = SCENARIO[0];
+      botDit(s.q(prenom), s.choix);
+    }
+
+    function repondre(texte) {
+      if (!texte || fini) return;
+      quick.innerHTML = "";
+      bulle(texte, "me");
+      reponses[SCENARIO[idx].cle] = texte;
+      idx++;
+      if (idx < SCENARIO.length) {
+        const s = SCENARIO[idx];
+        botDit(s.q(prenom), s.choix);
+      } else {
+        fini = true;
+        input.disabled = true;
+        botDit(`Merci beaucoup ${prenom} ! J'ai transmis notre échange à l'équipe. Quelqu'un vous recontacte très vite. Vous pouvez revenir ici quand vous voulez avec le lien reçu par e-mail.`);
+        setTimeout(afficherResume, 900);
+      }
+    }
+
+    function afficherResume() {
+      const dl = document.getElementById("resume-dl");
+      const lignes = { Prénom: prenom, ...reponses, Statut: "À recontacter" };
+      dl.innerHTML = "";
+      Object.entries(lignes).forEach(([k, v]) => {
+        const dt = document.createElement("dt");
+        dt.textContent = k;
+        const dd = document.createElement("dd");
+        dd.textContent = v;
+        dl.append(dt, dd);
+      });
+      document.getElementById("resume").hidden = false;
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = input.value.trim();
+      input.value = "";
+      repondre(v);
+    });
+  </script>
+  <script src="theme.js?v=1"></script>
+</body>
+</html>
