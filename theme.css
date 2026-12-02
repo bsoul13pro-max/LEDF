@@ -288,11 +288,11 @@ legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; 
 .suggestions { color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; box-shadow: none; overflow: hidden; }
 .suggestions li:hover, .suggestions li[aria-selected="true"] { background: var(--pink); }
 
-/* ---------- Le média : trois formats à venir + encart ---------- */
+/* ---------- Le média : trois formats à venir ---------- */
 
 .media {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
 }
@@ -338,8 +338,6 @@ legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; 
   font-size: 1.02rem;
 }
 .soon-cta p { margin: 0; flex: 1 1 16rem; }
-
-.media .ad { margin: 0; }
 
 /* Visuels des contenus : un aplat par visuel */
 .v1, .studio.v1 { background: var(--orange); }
@@ -476,67 +474,6 @@ h2 .soon-tag { vertical-align: 0.6em; letter-spacing: 0.06em; }
 .ad-sponsor { font-family: var(--serif); font-size: 0.95rem; color: var(--ink); margin-top: 1.4rem; }
 .ad-sponsor .ad-label { font-family: var(--display); border: 2px solid var(--ink); color: var(--ink); padding: 0.15rem 0.6rem; }
 
-/* Encart Butinizz : aux couleurs de l'annonceur, pas aux nôtres */
-.ad-butinizz .bz {
-  --bz-violet: #6c2bd9;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 0 1.15rem 1.15rem;
-  border-radius: var(--radius);
-  background: #fff;
-  color: #1a1a1a;
-  text-decoration: none;
-  font-family: "Figtree", var(--display);
-  overflow: hidden;
-  position: relative;
-}
-
-.bz-sky { position: relative; height: 74px; margin: 0 -1.15rem 0.2rem; color: rgba(108, 43, 217, 0.35); background: #f3edff; }
-.bz-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bz-bee {
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 1.5rem;
-  line-height: 1;
-  offset-path: path("M-10 60 C 50 10, 90 75, 150 40 S 250 5, 310 30");
-  offset-rotate: 0deg;
-  animation: butine 7s ease-in-out infinite alternate;
-}
-@keyframes butine { from { offset-distance: 8%; } to { offset-distance: 92%; } }
-
-.bz-brand { font-weight: 800; font-size: 1.7rem; line-height: 1; letter-spacing: -0.02em; }
-.bz-brand i { font-style: normal; color: var(--bz-violet); }
-.bz-title { font-size: 1.02rem; line-height: 1.25; }
-.bz-text { font-size: 0.84rem; color: #5b5b5b; line-height: 1.45; }
-.bz-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.15rem; }
-.bz-chips span { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; background: #f5f5f5; color: #444; }
-.bz-cta { margin-top: 0.5rem; display: block; text-align: center; padding: 0.7rem 1rem; border-radius: 999px; background: var(--bz-violet); color: #fff; font-weight: 700; font-size: 0.92rem; }
-.bz-cta span { display: inline-block; transition: transform 0.3s var(--ease); }
-.bz:hover .bz-cta span { transform: translateX(4px); }
-.bz-note { text-align: center; font-size: 0.7rem; color: #8a8a8a; }
-
-.bz-steps { list-style: none; margin: 0.2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; color: #333; }
-.bz-steps li { display: flex; align-items: center; gap: 0.55rem; }
-.bz-steps b { flex: 0 0 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; background: #fff; border: 1.5px solid var(--bz-violet); color: var(--bz-violet); transition: background 0.25s, color 0.25s; }
-.bz:hover .bz-steps li:nth-child(1) b { background: var(--bz-violet); color: #fff; }
-.bz:hover .bz-steps li:nth-child(2) b { background: var(--bz-violet); color: #fff; transition-delay: 0.12s; }
-.bz:hover .bz-steps li:nth-child(3) b { background: var(--bz-violet); color: #fff; transition-delay: 0.24s; }
-
-/* Partenaire en pied de page */
-.partners { display: flex; flex-direction: column; gap: 0.7rem; margin: 0 0 2rem; padding-bottom: 2rem; border-bottom: 2px solid var(--cream); }
-.partners-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
-.partner-bz { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.1rem; padding: 1rem 1.3rem; border-radius: var(--radius); background: #fff; text-decoration: none; font-family: "Figtree", var(--display); }
-.site-footer .partner-bz { color: #1a1a1a; }
-.partner-bz .bz-brand { font-size: 1.5rem; }
-.partner-bz .bz-brand i { color: #6c2bd9; }
-.partner-bee { font-size: 1.4rem; }
-.partner-text { flex: 1 1 18rem; font-size: 0.9rem; color: #555; }
-.partner-cta { padding: 0.6rem 1.1rem; border-radius: 999px; background: #6c2bd9; color: #fff; font-weight: 700; font-size: 0.86rem; white-space: nowrap; }
-.partner-cta span { display: inline-block; transition: transform 0.3s var(--ease); }
-.partner-bz:hover .partner-cta span { transform: translateX(4px); }
-
 /* ---------- Équipe ---------- */
 
 .team-intro { margin-bottom: 2.2rem; }
@@ -646,7 +583,6 @@ main + .site-footer { margin-top: clamp(2rem, 5vw, 4rem); }
   .hero { padding-bottom: 0; }
   .hero .ribbon { width: 100%; height: clamp(180px, 34vw, 300px); margin: 1rem 0 0; overflow: hidden; }
   .newsletter, .media { grid-template-columns: 1fr; }
-  .media .ad { max-width: 360px; }
 }
 
 @media (max-width: 640px) {
