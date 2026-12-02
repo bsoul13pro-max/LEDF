@@ -5,8 +5,8 @@
    Chargé après styles.css et home.css : on surcharge, on ne casse rien. */
 
 :root {
-  --cream: #f5efe3;
-  --cream-deep: #ebe2d0;
+  --cream: #f3e8d6;        /* le fond exact du logo */
+  --cream-deep: #e7d9c1;
   --violet: #7b2ff7;        /* le violet du logo */
   --violet-deep: #4f18b8;
   --orange: #ff6a1f;
