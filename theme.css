@@ -395,6 +395,51 @@ legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; 
 .platforms a { border: 2px solid var(--ink); font-weight: 600; transition: background 0.15s; }
 .platforms a:hover { background: var(--lime); border-color: var(--ink); }
 
+h2 .soon-tag { vertical-align: 0.6em; letter-spacing: 0.06em; }
+
+/* Podcast : épisodes en préparation */
+.pod-soon {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  align-items: center;
+  gap: 1.75rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.pod-eq { display: flex; align-items: center; gap: 4px; height: 76px; }
+.pod-eq span {
+  flex: 1;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lime);
+  animation: eq 1.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.13s);
+}
+.pod-eq span:nth-child(4n + 2) { background: var(--orange); }
+.pod-eq span:nth-child(4n + 3) { background: var(--pink); }
+.pod-eq span:nth-child(4n) { background: var(--sky); }
+
+@keyframes eq {
+  0% { transform: scaleY(0.12); }
+  50% { transform: scaleY(0.75); }
+  100% { transform: scaleY(0.3); }
+}
+
+.pod-soon-body .pod-soon-title { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1; color: var(--pink); margin: 0 0 0.5rem; }
+.pod-soon-body p { margin: 0 0 0.4rem; font-family: var(--serif); font-size: 1rem; color: var(--cream); }
+.pod-soon-body .pod-soon-where { margin: 0; font-family: var(--display); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--lime); }
+.pod-soon .btn { background: var(--orange); color: var(--ink); }
+.pod-soon .btn:hover { background: var(--cream); color: var(--ink); }
+
+@media (max-width: 820px) {
+  .pod-soon { grid-template-columns: 1fr; gap: 1.1rem; }
+  .pod-eq { height: 48px; }
+  .pod-soon .btn { justify-self: start; }
+}
+
 /* ---------- Appel à témoigner : grande carte orange, bout de ruban ---------- */
 
 .block.share-cta {
@@ -470,6 +515,26 @@ legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; 
 .bz:hover .bz-cta span { transform: translateX(4px); }
 .bz-note { text-align: center; font-size: 0.7rem; color: #8a8a8a; }
 
+.bz-steps { list-style: none; margin: 0.2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; color: #333; }
+.bz-steps li { display: flex; align-items: center; gap: 0.55rem; }
+.bz-steps b { flex: 0 0 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; background: #fff; border: 1.5px solid var(--bz-violet); color: var(--bz-violet); transition: background 0.25s, color 0.25s; }
+.bz:hover .bz-steps li:nth-child(1) b { background: var(--bz-violet); color: #fff; }
+.bz:hover .bz-steps li:nth-child(2) b { background: var(--bz-violet); color: #fff; transition-delay: 0.12s; }
+.bz:hover .bz-steps li:nth-child(3) b { background: var(--bz-violet); color: #fff; transition-delay: 0.24s; }
+
+/* Partenaire en pied de page */
+.partners { display: flex; flex-direction: column; gap: 0.7rem; margin: 0 0 2rem; padding-bottom: 2rem; border-bottom: 2px solid var(--cream); }
+.partners-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
+.partner-bz { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.1rem; padding: 1rem 1.3rem; border-radius: var(--radius); background: #fff; text-decoration: none; font-family: "Figtree", var(--display); }
+.site-footer .partner-bz { color: #1a1a1a; }
+.partner-bz .bz-brand { font-size: 1.5rem; }
+.partner-bz .bz-brand i { color: #6c2bd9; }
+.partner-bee { font-size: 1.4rem; }
+.partner-text { flex: 1 1 18rem; font-size: 0.9rem; color: #555; }
+.partner-cta { padding: 0.6rem 1.1rem; border-radius: 999px; background: #6c2bd9; color: #fff; font-weight: 700; font-size: 0.86rem; white-space: nowrap; }
+.partner-cta span { display: inline-block; transition: transform 0.3s var(--ease); }
+.partner-bz:hover .partner-cta span { transform: translateX(4px); }
+
 /* ---------- Équipe ---------- */
 
 .team-intro { margin-bottom: 2.2rem; }
@@ -497,6 +562,11 @@ legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; 
 .filters button { font-family: var(--display); font-weight: 600; border: 2px solid var(--ink); background: transparent; transition: background 0.15s; }
 .filters button:hover { background: var(--pink); }
 .filters button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
+
+/* Cartes « à venir » de la page Média */
+.soon-card .soon-tag-card { position: absolute; top: 0.7rem; right: 0.7rem; margin: 0; }
+.soon-card .card-body { gap: 0.45rem; }
+.soon-card .card-excerpt { margin-bottom: 0.8rem; }
 
 .preview-tag { background: var(--lime); color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 
@@ -597,4 +667,6 @@ main + .site-footer { margin-top: clamp(2rem, 5vw, 4rem); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js-reveal .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
+  .pod-eq span { transform: scaleY(0.35); }
+  .pod-eq span:nth-child(3n) { transform: scaleY(0.7); }
 }
