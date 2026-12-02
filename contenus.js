@@ -272,25 +272,98 @@ function pubCarreHTML(p = PUBS.carre) {
     </aside>`;
 }
 
-// Encart Butinizz (colonne de droite de l'accueil) : aux couleurs de l'annonceur.
+// Rubrique média pas encore lancée : on annonce les formats, sans faux contenus.
+const FORMATS_A_VENIR = [
+  {
+    visuel: "v1",
+    format: "Portraits",
+    titre: "Celles et ceux qui organisent, près de chez vous",
+    texte: "Présidents d'association, bénévoles, artistes, guides : leur parcours, leurs galères et leurs fiertés.",
+  },
+  {
+    visuel: "v6",
+    format: "Interviews",
+    titre: "Les coulisses d'un festival, d'un musée, d'un marché",
+    texte: "Comment on monte un événement, qui le porte, et ce que ça change pour un village ou un quartier.",
+  },
+  {
+    visuel: "v4",
+    format: "Témoignages",
+    titre: "Vos souvenirs et vos projets, racontés par vous",
+    texte: "Une fête de village, un premier concert, une rencontre : on publie les histoires que vous nous confiez.",
+  },
+];
+
+function bientotCarteHTML(f) {
+  return `
+    <li class="card soon-card">
+      <div class="card-visual studio ${f.visuel}" aria-hidden="true">
+        ${studioSVG("")}
+        <span class="card-format">${f.format}</span>
+        <span class="soon-tag soon-tag-card">Bientôt</span>
+      </div>
+      <div class="card-body">
+        <span class="kicker">${f.format}</span>
+        <h3 class="card-title">${f.titre}</h3>
+        <p class="card-excerpt">${f.texte}</p>
+        <span class="soon-bar" aria-hidden="true"></span>
+      </div>
+    </li>`;
+}
+
+function podcastBientotHTML() {
+  const barres = Array.from({ length: 28 }, (_, i) => `<span style="--i:${i}"></span>`).join("");
+  return `
+    <div class="pod-soon">
+      <div class="pod-eq" aria-hidden="true">${barres}</div>
+      <div class="pod-soon-body">
+        <p class="pod-soon-title">Premiers épisodes en préparation</p>
+        <p>Des rencontres d'une demi-heure avec celles et ceux qui font vivre le tourisme, la culture et les loisirs près de chez vous.</p>
+        <p class="pod-soon-where">Bientôt sur Spotify, Apple Podcasts, Deezer et YouTube.</p>
+      </div>
+      <a class="btn btn-light" href="partager.html">Je veux être invité</a>
+    </div>`;
+}
+
+// Encart Butinizz (colonne de droite de l'accueil) : notre partenaire, à ses couleurs.
 function pubButinizzHTML() {
   return `
-    <aside class="ad ad-butinizz" aria-label="Publicité">
-      ${PUB_LABEL}
-      <a class="bz" href="https://butinizz.com/" target="_blank" rel="noopener sponsored">
+    <aside class="ad ad-butinizz" aria-label="Notre partenaire Butinizz">
+      <span class="ad-label">Notre partenaire</span>
+      <a class="bz" href="https://butinizz.com/" target="_blank" rel="noopener">
         <span class="bz-sky" aria-hidden="true">
           <svg class="bz-trail" viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M-10 60 C 50 10, 90 75, 150 40 S 250 5, 310 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
           <span class="bz-bee">🐝</span>
         </span>
         <span class="bz-brand">Butinizz<i>.</i></span>
-        <strong class="bz-title">Que faire à Avignon ce week-end&nbsp;?</strong>
-        <span class="bz-text">Concerts, expos, marchés, spectacles, sorties en famille : tout ce qui se passe à Avignon et à 30&nbsp;km autour, au même endroit.</span>
-        <span class="bz-chips" aria-hidden="true"><span>Ce soir</span><span>Ce week-end</span><span>En famille</span></span>
-        <span class="bz-cta">Voir les sorties <span aria-hidden="true">→</span></span>
-        <small class="bz-note">Gratuit, sans compte · butinizz.com</small>
+        <strong class="bz-title">Ce week-end, vous sortez où&nbsp;?</strong>
+        <span class="bz-text">Notre outil coup de cœur pour trouver quoi faire à Avignon et à 30&nbsp;km autour : concerts, expos, marchés, spectacles, sorties en famille, tout au même endroit.</span>
+        <ol class="bz-steps">
+          <li><b>1</b>Choisissez quand</li>
+          <li><b>2</b>Filtrez selon vos envies</li>
+          <li><b>3</b>Sortez&nbsp;!</li>
+        </ol>
+        <span class="bz-cta">Trouver ma sortie <span aria-hidden="true">→</span></span>
+        <small class="bz-note">Gratuit · Sans compte · Sur mobile</small>
       </a>
     </aside>`;
 }
+
+// Bandeau partenaire en bas de page (toutes les pages).
+function partenairesHTML() {
+  return `
+    <div class="partners">
+      <span class="partners-label">Partenaire</span>
+      <a class="partner-bz" href="https://butinizz.com/" target="_blank" rel="noopener">
+        <span class="partner-bee" aria-hidden="true">🐝</span>
+        <span class="bz-brand">Butinizz<i>.</i></span>
+        <span class="partner-text">Toutes les sorties d'Avignon et 30&nbsp;km autour, au même endroit. Gratuit et sans compte.</span>
+        <span class="partner-cta">Essayer Butinizz <span aria-hidden="true">→</span></span>
+      </a>
+    </div>`;
+}
+
+document.querySelectorAll(".site-footer").forEach((f) => f.insertAdjacentHTML("afterbegin", partenairesHTML()));
 
 // Carte sponsorisée glissée dans la liste des articles (même format que les articles).
 function pubCarteHTML(p = PUBS.native) {

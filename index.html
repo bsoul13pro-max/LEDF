@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="home.css?v=2">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600|figtree:400,600,700,800&display=swap">
-  <link rel="stylesheet" href="theme.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body class="home">
 
@@ -60,7 +60,7 @@
       <p class="block-intro">Visites, patrimoine, concerts, théâtre, marchés, balades, ateliers… On sélectionne pour vous les événements des 10 prochains jours, dans votre zone et selon vos goûts.</p>
       <div class="membership">
         <p><strong>Un avantage des adhérents de l'association.</strong> Votre adhésion soutient aussi nos portraits, nos interviews et nos podcasts.</p>
-        <p class="membership-price">Adhésion annuelle <strong>10 €</strong> <span class="hint">(montant d'exemple)</span></p>
+        <p class="membership-price">Adhésion annuelle <strong>10 €</strong></p>
       </div>
       </div>
 
@@ -122,8 +122,6 @@
       <div id="pub-carre"></div>
     </section>
 
-    <div id="pub-banniere"></div>
-
     <section class="block piliers band" aria-labelledby="piliers-title">
       <h2 id="piliers-title" class="h2-gap">Tourisme, culture et loisirs : tout ce qui fait sortir</h2>
       <ul class="pillars plain">
@@ -153,25 +151,16 @@
         <div class="podcast-brand">
           <img class="podcast-logo" src="podcast-impulsion.png" alt="Impulsion, le podcast des Événements de France" width="48" height="48">
           <div>
-            <h2 id="podcast-title">Impulsion, le podcast</h2>
+            <h2 id="podcast-title">Impulsion, le podcast <span class="soon-tag">Bientôt</span></h2>
             <p class="podcast-sub">Nos portraits et interviews, à écouter</p>
           </div>
         </div>
-        <a class="more-link" href="media.html#podcasts">Tous les épisodes →</a>
       </div>
-      <ul class="podcasts plain" id="episodes"></ul>
-      <div id="pub-sponsor"></div>
-      <div class="platforms">
-        <span class="hint">Aussi sur :</span>
-        <a href="#" onclick="return false">Spotify</a>
-        <a href="#" onclick="return false">Apple Podcasts</a>
-        <a href="#" onclick="return false">Deezer</a>
-        <a href="#" onclick="return false">YouTube</a>
-      </div>
+      <div id="podcast-bientot"></div>
     </section>
 
     <section class="block share-cta" aria-labelledby="cta-title">
-      <h2 id="cta-title">Vous faites vivre le tourisme, la culture ou les loisirs ?</h2>
+      <h2 id="cta-title">Vous faites vivre le tourisme, la culture ou les loisirs&nbsp;?</h2>
       <p>Association, office de tourisme, site ou musée, bénévole, artiste, entreprise ou simple passionné : racontez-nous votre histoire, un souvenir, un projet. On vous rappelle pour une interview, un article ou un podcast.</p>
       <a class="btn btn-light" href="partager.html">Je veux partager mon expérience</a>
       <svg class="ribbon" viewBox="0 0 400 300" aria-hidden="true">
@@ -238,7 +227,7 @@
   </footer>
 
   <script src="app.js"></script>
-  <script src="contenus.js?v=6"></script>
+  <script src="contenus.js?v=8"></script>
   <script>
     // Rubrique média pas encore lancée : on annonce les formats à venir, sans faux contenus.
     document.getElementById("bientot").innerHTML = [
@@ -254,14 +243,10 @@
           <span class="soon-bar" aria-hidden="true"></span>
         </div>
       </li>`).join("");
-    const episodes = document.getElementById("episodes");
-    episodes.innerHTML = PODCASTS.map(episodeHTML).join("");
-    activerLecteurs(episodes);
+    document.getElementById("podcast-bientot").innerHTML = podcastBientotHTML();
 
-    // Emplacements publicitaires (annonceurs fictifs).
+    // Publicité : seulement les vrais annonceurs (Butinizz), plus l'appel aux annonceurs.
     document.getElementById("pub-carre").innerHTML = pubButinizzHTML();
-    document.getElementById("pub-banniere").innerHTML = pubBanniereHTML();
-    document.getElementById("pub-sponsor").innerHTML = sponsorHTML();
     document.getElementById("annonceurs").innerHTML = ANNONCEUR_HTML;
 
     // Centres d'intérêt : les catégories de la table des événements.
