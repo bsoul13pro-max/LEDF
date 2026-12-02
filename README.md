@@ -8,7 +8,8 @@ authentification (SSO) côté serveur ; ce dépôt ne contient que la page publi
 
 ## Développement local
 
-Aucune dépendance : ouvrir `index.html` dans un navigateur suffit.
+Aucune dépendance. Les liens vers l'accueil pointent vers `/` : servir le dossier
+avec un petit serveur local (par exemple `npx serve .`) plutôt qu'ouvrir les fichiers directement.
 
 ## Déploiement
 
