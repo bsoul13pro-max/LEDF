@@ -352,7 +352,9 @@ legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; 
 /* ---------- Piliers : bande rose, un pictogramme dans une tache ---------- */
 
 .piliers { --band: var(--pink); }
-.piliers h2 { max-width: 14em; margin-bottom: 2.5rem !important; }
+.piliers h2 { max-width: 15em; margin-block: 0.7rem 2.5rem !important; }
+.piliers.domaines { --band: var(--sky-soft); }
+.piliers.domaines h2 { margin-top: 0 !important; }
 
 .pillars { gap: clamp(1.5rem, 4vw, 3rem); }
 
